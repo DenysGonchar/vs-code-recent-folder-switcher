@@ -1,0 +1,90 @@
+{
+  "name": "recent-folder-switcher",
+  "displayName": "Recent Folder Switcher",
+  "description": "Switch between recently opened folders from the VS Code Activity Bar.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "icon": "media/recent-folders.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "extensionKind": ["ui"],
+  "activationEvents": ["onStartupFinished"],
+  "scripts": {
+    "test": "node --test"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "recentFolderSwitcher",
+          "title": "Recent Folders",
+          "icon": "media/recent-folders.svg"
+        }
+      ]
+    },
+    "views": {
+      "recentFolderSwitcher": [
+        {
+          "id": "recentFolderSwitcher.folders",
+          "name": "Recent Folders",
+          "icon": "media/recent-folders.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "recentFolderSwitcher.refresh",
+        "title": "Refresh Recent Folders",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "recentFolderSwitcher.remove",
+        "title": "Remove from Recent Folders",
+        "icon": "$(close)"
+      },
+      {
+        "command": "recentFolderSwitcher.removeAll",
+        "title": "Remove All Recent Folders",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "recentFolderSwitcher.refresh",
+          "when": "view == recentFolderSwitcher.folders",
+          "group": "navigation@1"
+        },
+        {
+          "command": "recentFolderSwitcher.removeAll",
+          "when": "view == recentFolderSwitcher.folders",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "recentFolderSwitcher.remove",
+          "when": "view == recentFolderSwitcher.folders",
+          "group": "inline"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "recentFolderSwitcher.refresh",
+          "when": "false"
+        },
+        {
+          "command": "recentFolderSwitcher.remove",
+          "when": "false"
+        },
+        {
+          "command": "recentFolderSwitcher.removeAll",
+          "when": "false"
+        }
+      ]
+    }
+  }
+}
